@@ -468,7 +468,7 @@ void OtherThreadsMessageDispatcher::routeReceivedMessage (std::unique_ptr<const 
 
         _routeLock.lock ();
         auto routedMessage { _getRoutedMessageForThread (_invalidThread) };
-        if (message == nullptr)
+        if (routedMessage == nullptr)
             routedMessage = &_routedMessages.emplace_back (RoutedMessage {});
         routedMessage->_messageID = messageID;
         routedMessage->_message = std::move (message);
